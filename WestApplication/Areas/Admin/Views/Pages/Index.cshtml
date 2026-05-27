@@ -1,0 +1,71 @@
+﻿@model IEnumerable<DataLayer.Page>
+
+@{
+    ViewBag.Title = "Index";
+}
+@using WestApplication.Classes;
+<h2>Index</h2>
+
+<p class="btn btn-success">
+   
+    @Html.ActionLink("ایجاد خبر جدید", "Create")
+
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.ImageName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.PageGroup.GroupTitle)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Title)
+        </th>
+
+
+        <th>
+            @Html.DisplayNameFor(model => model.Visit)
+        </th>
+
+        <th>
+            @Html.DisplayNameFor(model => model.ShowInSlider)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.CreateDate)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+<tr>
+    <td>
+       <img src="~/PageImage/@item.ImageName" class="thumbnail" style="max-width:120px"/>
+    </td>
+    <td>
+        @Html.DisplayFor(modelItem => item.PageGroup.GroupTitle)
+    </td>
+    <td>
+        @Html.DisplayFor(modelItem => item.Title)
+    </td>
+
+
+    <td>
+        @Html.DisplayFor(modelItem => item.Visit)
+    </td>
+
+    <td>
+        @Html.DisplayFor(modelItem => item.ShowInSlider)
+    </td>
+    <td>
+        @item.CreateDate.toshamsi()
+    </td>
+    <td >
+        @Html.ActionLink("ویرایش",  "Edit", new { id = item.PageId }) |
+        @Html.ActionLink("جزئیات", "Details", new { id = item.PageId }) |
+        @Html.ActionLink("حذف", "Delete", new { id = item.PageId })
+    </td>
+</tr>
+}
+
+</table>

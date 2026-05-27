@@ -1,0 +1,17 @@
+﻿@model IEnumerable<DataLayer.PageComment>
+
+@using WestApplication.Classes;
+
+@foreach (var item in Model)
+{
+    <li>
+        @*<img src="~/PageImage/@item.Page.ImageName">*@
+        <div>
+            <span>  @item.Name </span>
+            <span> @item.CreateDate.toshamsi() </span>
+        </div>
+        <p>
+            @item.Comment
+        </p> 
+        </li>
+}
